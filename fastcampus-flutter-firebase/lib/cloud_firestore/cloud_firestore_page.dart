@@ -3,7 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 class CloudFirestorePage extends StatefulWidget {
-  const CloudFirestorePage({Key? key}) : super(key: key);
+  const CloudFirestorePage({super.key});
 
   @override
   State<CloudFirestorePage> createState() => _CloudFirestorePageState();
@@ -265,7 +265,6 @@ class _CloudFirestorePageState extends State<CloudFirestorePage> {
                 MaterialButton(
                   color: Colors.blueAccent,
                   minWidth: double.infinity,
-                  child: const Text("추가하기"),
                   height: 48,
                   onPressed: () async {
                     db.collection("events").doc("A").set(
@@ -336,6 +335,7 @@ class _CloudFirestorePageState extends State<CloudFirestorePage> {
                     //   },
                     // );
                   },
+                  child: const Text("추가하기"),
                 ),
                 const SizedBox(
                   height: 16,
@@ -345,9 +345,9 @@ class _CloudFirestorePageState extends State<CloudFirestorePage> {
                     Expanded(
                       child: MaterialButton(
                         color: Colors.blueAccent,
-                        child: const Text("트렌젝션"),
                         height: 48,
                         onPressed: () async {},
+                        child: const Text("트렌젝션"),
                       ),
                     ),
                     const SizedBox(
@@ -356,9 +356,9 @@ class _CloudFirestorePageState extends State<CloudFirestorePage> {
                     Expanded(
                       child: MaterialButton(
                         color: Colors.blueAccent,
-                        child: const Text("Batch"),
                         height: 48,
                         onPressed: () async {},
+                        child: const Text("Batch"),
                       ),
                     ),
                   ],

@@ -2,7 +2,7 @@ import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 
 class RealTimeDatabasePage extends StatefulWidget {
-  const RealTimeDatabasePage({Key? key}) : super(key: key);
+  const RealTimeDatabasePage({super.key});
 
   @override
   State<RealTimeDatabasePage> createState() => _RealTimeDatabasePageState();

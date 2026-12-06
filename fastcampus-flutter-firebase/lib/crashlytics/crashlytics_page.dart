@@ -4,7 +4,7 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 
 class FirebaseCrashlyticsPage extends StatefulWidget {
-  const FirebaseCrashlyticsPage({Key? key}) : super(key: key);
+  const FirebaseCrashlyticsPage({super.key});
 
   @override
   State<FirebaseCrashlyticsPage> createState() =>

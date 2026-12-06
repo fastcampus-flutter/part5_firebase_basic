@@ -5,7 +5,7 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 
 class FirebaseStoragePage extends StatefulWidget {
-  const FirebaseStoragePage({Key? key}) : super(key: key);
+  const FirebaseStoragePage({super.key});
 
   @override
   State<FirebaseStoragePage> createState() => _FirebaseStoragePageState();
@@ -22,9 +22,9 @@ class _FirebaseStoragePageState extends State<FirebaseStoragePage> {
     final imageRef = storage.ref("image");
     imageRef.list().then((value) {
       print(value.toString());
-      value.items.forEach((element) {
+      for (var element in value.items) {
         print(element.name);
-      });
+      }
     });
   }
 
@@ -77,16 +77,16 @@ class _FirebaseStoragePageState extends State<FirebaseStoragePage> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () async {
-          FilePickerResult? result = await FilePicker.platform.pickFiles();
+          final PlatformFile? result = await FilePicker.pickFile();
 
-          if (result != null) {
-            File file = File(result.files.single.path ?? "");
+          if (result != null && result.path != null) {
+            File file = File(result.path!);
             print(file.path);
             try {
               await storage
                   .ref("image/${DateTime.now().millisecondsSinceEpoch}.jpg")
                   .putFile(file);
-            } on FirebaseException catch (e) {
+            } on FirebaseException {
               // ...
             }
           } else {

@@ -2,7 +2,7 @@ import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/material.dart';
 
 class RemoteConfigPage extends StatefulWidget {
-  const RemoteConfigPage({Key? key}) : super(key: key);
+  const RemoteConfigPage({super.key});
 
   @override
   State<RemoteConfigPage> createState() => _RemoteConfigPageState();
@@ -12,7 +12,7 @@ class _RemoteConfigPageState extends State<RemoteConfigPage> {
   final remoteConfig = FirebaseRemoteConfig.instance;
   bool isMaintain = false;
 
-  initRemoteConfig() async {
+  Future<void> initRemoteConfig() async {
     await remoteConfig.setConfigSettings(RemoteConfigSettings(
       fetchTimeout: const Duration(minutes: 1),
       minimumFetchInterval: const Duration(hours: 1),

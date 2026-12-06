@@ -1,11 +1,10 @@
 import 'dart:math';
 
-import 'package:fastcampus_flutter_firebase/main.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 
 class FirebaseAnalyticsPage extends StatefulWidget {
-  const FirebaseAnalyticsPage({Key? key}) : super(key: key);
+  const FirebaseAnalyticsPage({super.key});
 
   @override
   State<FirebaseAnalyticsPage> createState() => _FirebaseAnalyticsPageState();

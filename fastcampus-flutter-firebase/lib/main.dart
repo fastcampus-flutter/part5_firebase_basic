@@ -88,7 +88,7 @@ class MyApp extends StatelessWidget {
                 builder: (context, state) => e.widget,
               ),
             )
-            .toList()
+            
       ]
       );
 }

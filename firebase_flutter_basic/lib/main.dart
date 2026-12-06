@@ -75,10 +75,9 @@ class _MyHomePageState extends State<MyHomePage> {
             Divider(),
             ElevatedButton(
               onPressed: () async {
-                FilePickerResult? result =
-                    await FilePicker.platform.pickFiles();
-                if (result != null) {
-                  File file = File(result.files.single.path ?? "");
+                final PlatformFile? result = await FilePicker.pickFile();
+                if (result != null && result.path != null) {
+                  File file = File(result.path!);
                   print(file.path);
                   try {
                     await FirebaseStorage.instance
